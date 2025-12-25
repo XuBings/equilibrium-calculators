@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equilibrium Calculator | ∑Fx=0, ∑Fy=0, ΣM=0</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables for Themes */
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --primary-light: #eef2ff;
+            --secondary: #7209b7;
+            --secondary-light: #f3e8ff;
+            --success: #2ecc71;
+            --success-light: #d5f4e6;
+            --danger: #e74c3c;
+            --danger-light: #fde8e6;
+            --warning: #f39c12;
+            --warning-light: #fef3cd;
+            --info: #3498db;
+            --info-light: #e3f2fd;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --border: #dee2e6;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+            --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        .dark-theme {
+            --primary: #5a76f0;
+            --primary-dark: #4a66d0;
+            --primary-light: #2d3748;
+            --secondary: #8a2be2;
+            --secondary-light: #3a2d45;
+            --success: #27ae60;
+            --success-light: #1e3a29;
+            --danger: #c0392b;
+            --danger-light: #3a2422;
+            --warning: #e67e22;
+            --warning-light: #3a2e1e;
+            --info: #2980b9;
+            --info-light: #1a2d3a;
+            --dark: #f8f9fa;
+            --light: #1a202c;
+            --gray: #a0aec0;
+            --border: #4a5568;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: var(--transition);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin-bottom: 1.5rem;
+        }
+
+        .header-badges {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+        }
+
+        .theme-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .theme-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Main Layout */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-title i {
+            color: var(--secondary);
+            margin-right: 0.75rem;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.875rem 1.75rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #e67e22;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--gray);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        /* Forces Container */
+        .forces-container {
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .force-card {
+            background: var(--primary-light);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--primary);
+            transition: var(--transition);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .force-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .force-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .force-title {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .remove-force {
+            background: var(--danger);
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .remove-force:hover {
+            background: #c0392b;
+            transform: scale(1.1);
+        }
+
+        /* Input Fields */
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        @media (max-width: 768px) {
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-field label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        input {
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        /* Pivot Input */
+        .pivot-input {
+            background: var(--primary-light);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin-top: 2rem;
+        }
+
+        .pivot-input h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* Equations */
+        .equations {
+            margin-bottom: 2rem;
+        }
+
+        .equation {
+            background: var(--primary-light);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 1.25rem;
+            border-left: 5px solid var(--secondary);
+            transition: var(--transition);
+        }
+
+        .equation:hover {
+            transform: translateX(5px);
+        }
+
+        .equation-title {
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .equation-content {
+            color: var(--dark);
+            font-weight: 500;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+        }
+
+        /* Results Grid */
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 576px) {
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary-light) 100%);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 2px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .result-box:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .result-label {
+            color: var(--gray);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .result-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Status Box */
+        .status-box {
+            background: var(--info-light);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 2px solid var(--info);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .status-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .status-icon {
+            background: var(--info);
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .status-text h4 {
+            color: var(--dark);
+            margin-bottom: 0.25rem;
+            font-size: 1.2rem;
+        }
+
+        .status-text p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        #balanceIndicator {
+            font-size: 2.5rem;
+            color: var(--gray);
+        }
+
+        /* Instructions */
+        .instructions {
+            background: var(--warning-light);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin-top: 2rem;
+            border-left: 5px solid var(--warning);
+        }
+
+        .instructions h3 {
+            color: var(--warning);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .instructions ol {
+            padding-left: 1.5rem;
+        }
+
+        .instructions li {
+            margin-bottom: 0.75rem;
+            color: var(--dark);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes highlight {
+            0% { background-color: var(--light); }
+            50% { background-color: rgba(67, 97, 238, 0.1); }
+            100% { background-color: var(--light); }
+        }
+
+        .highlight {
+            animation: highlight 1s ease;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--gray);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="theme-toggle">
+                <button class="theme-btn" id="themeToggle">
+                    <i class="fas fa-moon"></i> Dark Mode
+                </button>
+            </div>
+            
+            <h1><i class="fas fa-balance-scale"></i> Equilibrium Calculator</h1>
+            <p>Solve static equilibrium problems using ∑Fx=0, ∑Fy=0, ΣM=0. Add forces, set pivot points, and calculate reaction forces instantly.</p>
+            
+            <div class="header-badges">
+                <div class="badge"><i class="fas fa-calculator"></i> ∑Fx = 0</div>
+                <div class="badge"><i class="fas fa-calculator"></i> ∑Fy = 0</div>
+                <div class="badge"><i class="fas fa-calculator"></i> ΣM = 0</div>
+                <div class="badge"><i class="fas fa-bolt"></i> Interactive</div>
+                <div class="badge"><i class="fas fa-graduation-cap"></i> Educational</div>
+            </div>
+        </header>
+
+        <!-- Main Calculator -->
+        <div class="main-content">
+            <!-- Input Section -->
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-mouse-pointer"></i> Input Forces
+                    <span class="badge" style="background: var(--secondary);" id="forceCount">1 Force</span>
+                </h2>
+                
+                <div class="control-buttons">
+                    <button class="btn btn-primary" id="addForce">
+                        <i class="fas fa-plus-circle"></i> Add Force
+                    </button>
+                    <button class="btn btn-success" id="calculate">
+                        <i class="fas fa-calculator"></i> Calculate
+                    </button>
+                    <button class="btn btn-warning" id="resetAll">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                    <button class="btn btn-secondary" id="loadExample">
+                        <i class="fas fa-download"></i> Example
+                    </button>
+                </div>
+                
+                <div class="forces-container" id="forcesContainer">
+                    <!-- Force cards will be dynamically added here -->
+                </div>
+                
+                <div class="pivot-input">
+                    <h3><i class="fas fa-crosshairs"></i> Pivot Point (Moment Reference)</h3>
+                    <div class="input-grid">
+                        <div class="input-field">
+                            <label for="pivotX">
+                                <i class="fas fa-arrows-alt-h"></i> X Coordinate (m)
+                            </label>
+                            <input type="number" id="pivotX" value="0" step="0.1">
+                        </div>
+                        <div class="input-field">
+                            <label for="pivotY">
+                                <i class="fas fa-arrows-alt-v"></i> Y Coordinate (m)
+                            </label>
+                            <input type="number" id="pivotY" value="0" step="0.1">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Results Section -->
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-chart-line"></i> Results & Equations</h2>
+                
+                <div class="equations">
+                    <div class="equation" id="equationFx">
+                        <div class="equation-title">
+                            <i class="fas fa-arrows-alt-h"></i> ∑Fx = 0
+                        </div>
+                        <div class="equation-content">Waiting for calculation...</div>
+                    </div>
+                    
+                    <div class="equation" id="equationFy">
+                        <div class="equation-title">
+                            <i class="fas fa-arrows-alt-v"></i> ∑Fy = 0
+                        </div>
+                        <div class="equation-content">Waiting for calculation...</div>
+                    </div>
+                    
+                    <div class="equation" id="equationM">
+                        <div class="equation-title">
+                            <i class="fas fa-sync-alt"></i> ∑M = 0
+                        </div>
+                        <div class="equation-content">Waiting for calculation...</div>
+                    </div>
+                </div>
+                
+                <div class="results-grid">
+                    <div class="result-box">
+                        <div class="result-label">
+                            <i class="fas fa-arrow-right"></i> Horizontal Reaction
+                        </div>
+                        <div class="result-value" id="resultRx">0.00 N</div>
+                    </div>
+                    
+                    <div class="result-box">
+                        <div class="result-label">
+                            <i class="fas fa-arrow-up"></i> Vertical Reaction
+                        </div>
+                        <div class="result-value" id="resultRy">0.00 N</div>
+                    </div>
+                </div>
+                
+                <div class="status-box" id="statusBox">
+                    <div class="status-content">
+                        <div class="status-icon">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <div class="status-text">
+                            <h4 id="systemStatus">Ready to Calculate</h4>
+                            <p id="systemMessage">Add forces and click "Calculate"</p>
+                        </div>
+                    </div>
+                    <div id="balanceIndicator">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                </div>
+                
+                <div class="instructions">
+                    <h3><i class="fas fa-info-circle"></i> How to Use</h3>
+                    <ol>
+                        <li>Click <strong>"Add Force"</strong> to create force inputs</li>
+                        <li>For each force, enter: Magnitude (N), Angle (°), Application Point (m)</li>
+                        <li>Set the <strong>Pivot Point</strong> coordinates</li>
+                        <li>Click <strong>"Calculate"</strong> to solve equilibrium equations</li>
+                        <li>View results and system status</li>
+                    </ol>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--gray);">
+                        <i class="fas fa-lightbulb"></i> <strong>Tip:</strong> Angle 0° → Right, 90° → Up. Counterclockwise = Positive Moment.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Equilibrium Calculator | ∑Fx=0, ∑Fy=0, ΣM=0 | Engineering Statics Project</p>
+            <p style="margin-top: 0.5rem;">© 2023 | Interactive Static Equilibrium Tool</p>
+        </footer>
+    </div>
+
+    <script>
+        // Initial state
+        let forceCount = 0;
+        let currentTheme = 'light';
+        
+        // DOM Elements
+        const forcesContainer = document.getElementById('forcesContainer');
+        const addForceBtn = document.getElementById('addForce');
+        const calculateBtn = document.getElementById('calculate');
+        const resetAllBtn = document.getElementById('resetAll');
+        const loadExampleBtn = document.getElementById('loadExample');
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const forceCountBadge = document.getElementById('forceCount');
+        const pivotXInput = document.getElementById('pivotX');
+        const pivotYInput = document.getElementById('pivotY');
+        
+        // Result elements
+        const equationFxEl = document.getElementById('equationFx');
+        const equationFyEl = document.getElementById('equationFy');
+        const equationMEl = document.getElementById('equationM');
+        const resultRxEl = document.getElementById('resultRx');
+        const resultRyEl = document.getElementById('resultRy');
+        const systemStatusEl = document.getElementById('systemStatus');
+        const systemMessageEl = document.getElementById('systemMessage');
+        const balanceIndicator = document.getElementById('balanceIndicator');
+        const statusBox = document.getElementById('statusBox');
+        
+        // Example problems
+        const examples = {
+            cantilever: {
+                name: "Cantilever Beam",
+                forces: [
+                    { magnitude: 100, angle: 270, x: 2, y: 0 },
+                    { magnitude: 50, angle: 0, x: 1, y: 0 }
+                ],
+                pivot: { x: 0, y: 0 }
+            },
+            beam: {
+                name: "Simply Supported Beam",
+                forces: [
+                    { magnitude: 150, angle: 270, x: 2, y: 0 }
+                ],
+                pivot: { x: 0, y: 0 }
+            },
+            truss: {
+                name: "Truss Structure",
+                forces: [
+                    { magnitude: 100, angle: 270, x: 1, y: 1 },
+                    { magnitude: 80, angle: 0, x: 2, y: 0 },
+                    { magnitude: 60, angle: 45, x: 1.5, y: 0.5 }
+                ],
+                pivot: { x: 0, y: 0 }
+            }
+        };
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load saved theme
+            const savedTheme = localStorage.getItem('equilibriumTheme') || 'light';
+            setTheme(savedTheme);
+            
+            // Add initial force
+            addNewForce();
+            
+            // Update status
+            updateStatus('Ready', 'Add forces or load an example to begin', 'info');
+        });
+        
+        // Theme toggle
+        themeToggleBtn.addEventListener('click', () => {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            setTheme(currentTheme);
+            localStorage.setItem('equilibriumTheme', currentTheme);
+        });
+        
+        function setTheme(theme) {
+            document.body.classList.toggle('dark-theme', theme === 'dark');
+            const icon = themeToggleBtn.querySelector('i');
+            const text = themeToggleBtn.querySelector('span') || themeToggleBtn.appendChild(document.createElement('span'));
+            
+            if (theme === 'dark') {
+                icon.className = 'fas fa-sun';
+                text.textContent = ' Light Mode';
+            } else {
+                icon.className = 'fas fa-moon';
+                text.textContent = ' Dark Mode';
+            }
+        }
+        
+        // Add force
+        addForceBtn.addEventListener('click', addNewForce);
+        
+        // Calculate
+        calculateBtn.addEventListener('click', calculateEquilibrium);
+        
+        // Reset
+        resetAllBtn.addEventListener('click', resetAll);
+        
+        // Load example
+        loadExampleBtn.addEventListener('click', () => {
+            // Simple example: Cantilever beam
+            resetAll();
+            setTimeout(() => {
+                // Add forces
+                examples.cantilever.forces.forEach((force, i) => {
+                    setTimeout(() => {
+                        addNewForce();
+                        const forceNum = i + 1;
+                        document.getElementById(`force${forceNum}-magnitude`).value = force.magnitude;
+                        document.getElementById(`force${forceNum}-angle`).value = force.angle;
+                        document.getElementById(`force${forceNum}-x`).value = force.x;
+                        document.getElementById(`force${forceNum}-y`).value = force.y;
+                    }, i * 300);
+                });
+                
+                // Set pivot
+                setTimeout(() => {
+                    pivotXInput.value = examples.cantilever.pivot.x;
+                    pivotYInput.value = examples.cantilever.pivot.y;
+                    updateStatus('Example Loaded', examples.cantilever.name, 'success');
+                }, examples.cantilever.forces.length * 300);
+            }, 500);
+        });
+        
+        // Create new force card
+        function addNewForce() {
+            forceCount++;
+            const forceId = `force${forceCount}`;
+            
+            const forceCard = document.createElement('div');
+            forceCard.className = 'force-card';
+            forceCard.id = `card-${forceId}`;
+            
+            // Random color for icon
+            const colors = ['#4361ee', '#7209b7', '#2ecc71', '#e74c3c', '#f39c12'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            forceCard.innerHTML = `
+                <div class="force-header">
+                    <div class="force-title">
+                        <i class="fas fa-long-arrow-alt-right" style="color: ${randomColor};"></i>
+                        Force F${forceCount}
+                    </div>
+                    <button class="remove-force" title="Remove Force">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="input-grid">
+                    <div class="input-field">
+                        <label for="${forceId}-magnitude">
+                            <i class="fas fa-weight-hanging"></i> Magnitude (N)
+                        </label>
+                        <input type="number" id="${forceId}-magnitude" value="${(forceCount * 10).toFixed(0)}" step="0.1" min="0">
+                    </div>
+                    <div class="input-field">
+                        <label for="${forceId}-angle">
+                            <i class="fas fa-compass"></i> Angle (°)
+                        </label>
+                        <input type="number" id="${forceId}-angle" value="${(forceCount * 45) % 360}" step="1" min="0" max="360">
+                    </div>
+                </div>
+                <div class="input-grid">
+                    <div class="input-field">
+                        <label for="${forceId}-x">
+                            <i class="fas fa-map-marker-alt"></i> Point X (m)
+                        </label>
+                        <input type="number" id="${forceId}-x" value="${forceCount}" step="0.1">
+                    </div>
+                    <div class="input-field">
+                        <label for="${forceId}-y">
+                            <i class="fas fa-map-marker-alt"></i> Point Y (m)
+                        </label>
+                        <input type="number" id="${forceId}-y" value="${forceCount % 3}" step="0.1">
+                    </div>
+                </div>
+            `;
+            
+            forcesContainer.appendChild(forceCard);
+            
+            // Add remove functionality
+            const removeBtn = forceCard.querySelector('.remove-force');
+            removeBtn.addEventListener('click', () => {
+                if (forceCount > 1) {
+                    forceCard.style.animation = 'fadeIn 0.3s ease reverse';
+                    setTimeout(() => {
+                        forceCard.remove();
+                        forceCount--;
+                        updateForceTitles();
+                        updateForceCount();
+                        updateStatus('Force removed', 'You can add more forces', 'info');
+                    }, 300);
+                } else {
+                    updateStatus('Cannot remove', 'At least one force required', 'error');
+                }
+            });
+            
+            // Input validation
+            const inputs = forceCard.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    this.style.borderColor = 'var(--primary)';
+                    setTimeout(() => this.style.borderColor = '', 1000);
+                });
+            });
+            
+            updateForceCount();
+            updateStatus('Force added', `Force F${forceCount} added. Configure values.`, 'success');
+            
+            // Scroll to new card
+            forceCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        // Update force titles after removal
+        function updateForceTitles() {
+            const forceCards = document.querySelectorAll('.force-card');
+            forceCards.forEach((card, index) => {
+                const title = card.querySelector('.force-title');
+                title.innerHTML = `<i class="fas fa-long-arrow-alt-right" style="color: #4361ee;"></i> Force F${index + 1}`;
+            });
+        }
+        
+        // Update force count badge
+        function updateForceCount() {
+            forceCountBadge.textContent = forceCount === 1 ? '1 Force' : `${forceCount} Forces`;
+        }
+        
+        // Update status display
+        function updateStatus(title, message, type) {
+            systemStatusEl.textContent = title;
+            systemMessageEl.textContent = message;
+            
+            // Set colors based on type
+            const colors = {
+                success: { bg: '#2ecc71', border: '#27ae60', icon: 'fa-check' },
+                error: { bg: '#e74c3c', border: '#c0392b', icon: 'fa-exclamation-triangle' },
+                info: { bg: '#3498db', border: '#2980b9', icon: 'fa-info-circle' },
+                warning: { bg: '#f39c12', border: '#e67e22', icon: 'fa-exclamation' }
+            };
+            
+            const color = colors[type] || colors.info;
+            statusBox.style.borderColor = color.border;
+            statusBox.style.background = color.bg + '20';
+            
+            const icon = statusBox.querySelector('.status-icon i');
+            icon.className = `fas ${color.icon}`;
+            statusBox.querySelector('.status-icon').style.background = color.bg;
+        }
+        
+        // Calculate equilibrium
+        function calculateEquilibrium() {
+            // Get pivot point
+            const pivotX = parseFloat(pivotXInput.value) || 0;
+            const pivotY = parseFloat(pivotYInput.value) || 0;
+            
+            // Initialize sums
+            let sumFx = 0;
+            let sumFy = 0;
+            let sumM = 0;
+            
+            // Get all forces
+            const forceCards = document.querySelectorAll('.force-card');
+            
+            if (forceCards.length === 0) {
+                updateStatus('No Forces', 'Add at least one force', 'error');
+                return;
+            }
+            
+            let equationsFx = [];
+            let equationsFy = [];
+            let equationsM = [];
+            let valid = true;
+            
+            // Process each force
+            forceCards.forEach((card, index) => {
+                const forceNum = index + 1;
+                const magInput = card.querySelector(`#force${forceNum}-magnitude`);
+                const angleInput = card.querySelector(`#force${forceNum}-angle`);
+                const xInput = card.querySelector(`#force${forceNum}-x`);
+                const yInput = card.querySelector(`#force${forceNum}-y`);
+                
+                // Validate
+                if (!magInput.value || parseFloat(magInput.value) <= 0) {
+                    magInput.style.borderColor = 'var(--danger)';
+                    updateStatus('Invalid Input', `Force F${forceNum}: Magnitude must be > 0`, 'error');
+                    valid = false;
+                    return;
+                }
+                
+                const magnitude = parseFloat(magInput.value);
+                const angle = parseFloat(angleInput.value) || 0;
+                const x = parseFloat(xInput.value) || 0;
+                const y = parseFloat(yInput.value) || 0;
+                
+                // Convert angle
+                const angleRad = angle * Math.PI / 180;
+                
+                // Calculate components
+                const fx = magnitude * Math.cos(angleRad);
+                const fy = magnitude * Math.sin(angleRad);
+                
+                // Calculate moment
+                const dx = x - pivotX;
+                const dy = y - pivotY;
+                const moment = fx * dy - fy * dx;
+                
+                // Add to sums
+                sumFx += fx;
+                sumFy += fy;
+                sumM += moment;
+                
+                // Build equation strings
+                equationsFx.push(`${fx >= 0 ? '+' : '-'} ${Math.abs(fx).toFixed(2)}`);
+                equationsFy.push(`${fy >= 0 ? '+' : '-'} ${Math.abs(fy).toFixed(2)}`);
+                equationsM.push(`${moment >= 0 ? '+' : '-'} ${Math.abs(moment).toFixed(2)}`);
+            });
+            
+            if (!valid) return;
+            
+            // Calculate reactions
+            const Rx = -sumFx;
+            const Ry = -sumFy;
+            const balanced = Math.abs(sumM) < 0.01;
+            
+            // Display equations
+            equationFxEl.querySelector('.equation-content').innerHTML = 
+                `∑Fx = 0: ${equationsFx.join(' ')} + Rx = 0`;
+            equationFyEl.querySelector('.equation-content').innerHTML = 
+                `∑Fy = 0: ${equationsFy.join(' ')} +
